@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Excel Automation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Excel Automation Tool</h1>
+
+    <!-- Upload section -->
+    <form id="uploadForm">
+        <label>Upload Excel file:
+            <input type="file" name="file" id="fileInput" accept=".xlsx,.xls" required>
+        </label>
+        <button type="submit">Upload</button>
+    </form>
+
+    <div id="mappingSection" class="hidden">
+        <h2>Column Mapping</h2>
+
+        <div class="date-section">
+            <label>Test Date (MM/01/YY):
+                <input type="text" id="testDate" placeholder="01/01/25" required>
+            </label>
+
+            <label>Allocation Date (MM/YY):
+                <input type="text" id="allocDate" placeholder="01/25" required>
+            </label>
+        </div>
+
+        <div class="mapping-block">
+            <h3>Test data mapping</h3>
+            <div class="grid">
+                <label>UniqueID:
+                    <select id="test_UniqueID" required></select>
+                </label>
+                <label>FTHP_Ksc:
+                    <select id="test_FTHP_Ksc" required></select>
+                </label>
+                <label>oil_bopd:
+                    <select id="test_oil_bopd" required></select>
+                </label>
+                <label>Cond_bopd:
+                    <select id="test_Cond_bopd"></select>
+                </label>
+                <label>water_bwpd:
+                    <select id="test_water_bwpd"></select>
+                </label>
+                <label>formgas_scmd:
+                    <select id="test_formgas_scmd" required></select>
+                </label>
+                <label>totalgas_scmd:
+                    <select id="test_totalgas_scmd" required></select>
+                </label>
+                <label>GIP_ksc:
+                    <select id="test_GIP_ksc" required></select>
+                </label>
+                <label>choke:
+                    <select id="test_choke" required></select>
+                </label>
+                <label>liq_blpd:
+                    <select id="test_liq_blpd" required></select>
+                </label>
+                <label>O+C_bopd:
+                    <select id="test_O+C_bopd"></select>
+                </label>
+            </div>
+        </div>
+
+        <div class="mapping-block">
+            <h3>Allocation data mapping</h3>
+            <div class="grid">
+                <label>UniqueID:
+                    <select id="alloc_UniqueID" required></select>
+                </label>
+                <label>Cluster:
+                    <select id="alloc_Cluster"></select>
+                </label>
+                <label>Field:
+                    <select id="alloc_Field"></select>
+                </label>
+                <label>Platform:
+                    <select id="alloc_Platform" required></select>
+                </label>
+                <label>Year:
+                    <select id="alloc_Year" required></select>
+                </label>
+                <label>Halfyear:
+                    <select id="alloc_Halfyear" required></select>
+                </label>
+                <label>Quarter:
+                    <select id="alloc_Quarter" required></select>
+                </label>
+                <label>Fdays:
+                    <select id="alloc_Fdays" required></select>
+                </label>
+                <label>FBHP:
+                    <select id="alloc_FBHP" required></select>
+                </label>
+                <label>SBHP:
+                    <select id="alloc_SBHP"></select>
+                </label>
+                <label>Mgas_M3:
+                    <select id="alloc_Mgas_M3" required></select>
+                </label>
+                <label>MCond_m3:
+                    <select id="alloc_MCond_m3"></select>
+                </label>
+                <label>MCond_T:
+                    <select id="alloc_MCond_T"></select>
+                </label>
+                <label>Moil_m3:
+                    <select id="alloc_Moil_m3" required></select>
+                </label>
+                <label>Moil_T:
+                    <select id="alloc_Moil_T" required></select>
+                </label>
+                <label>Mwater_m3:
+                    <select id="alloc_Mwater_m3" required></select>
+                </label>
+                <label>Mliq_m3:
+                    <select id="alloc_Mliq_m3" required></select>
+                </label>
+                <label>Mo+c_m3:
+                    <select id="alloc_Mo+c_m3"></select>
+                </label>
+            </div>
+        </div>
+
+        <button id="generateBtn" type="button">Generate Excel</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
